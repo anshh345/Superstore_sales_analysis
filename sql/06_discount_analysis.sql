@@ -73,3 +73,14 @@ FROM order_items oi
 JOIN orders o ON oi.order_id = o.order_id
 GROUP BY o.region
 ORDER BY pct_items_over_20_discount DESC;
+
+
+SELECT p.sub_category,
+       COUNT(*)                 AS line_items,
+       ROUND(SUM(oi.sales), 2)  AS total_sales,
+       ROUND(SUM(oi.profit), 2) AS total_profit
+FROM order_items oi
+JOIN products p ON oi.product_key = p.product_key
+WHERE oi.discount >= 0.7
+GROUP BY p.sub_category
+ORDER BY total_profit ASC;
