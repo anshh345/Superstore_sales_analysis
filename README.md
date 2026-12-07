@@ -39,4 +39,10 @@ MySQL Workbench, Tableau
 - The 1,393 line items discounted above 20% (14% of rows) lost 135k in total.
 - 55% of Tables line items were discounted above 20%, and all of the
   Tables loss comes from them.
+- Profit turns negative once the discount goes above 20%. Every discount
+  level up to 20% is profitable; all levels from 30% to 80% lose money.
+- Discounts of 70% and 80% affect 7% of line items but account for 52%
+  of all losses from discounts above 20% (about 70.6k).
+- Suggested action: cap standard discounts at 20% and require approval
+  for anything above it.
 - `sql/` contains all the SQL scripts, numbered in the order they were run.
