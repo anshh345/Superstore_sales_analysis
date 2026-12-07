@@ -16,7 +16,7 @@ MySQL Workbench, Tableau
 - [x] SQL basics and exploration
 - [x] Data cleaning
 - [x] Splitting data into related tables
-- [ ] Business analysis queries
+- [x] Business analysis queries
 - [ ] Tableau dashboard
 - [ ] Key insights
 
@@ -33,8 +33,10 @@ MySQL Workbench, Tableau
   Verified row counts and totals against the source.
 
 ## Key findings so far
-- Furniture has a profit margin of only 2.49%, compared with about 17% for
-  Technology and Office Supplies. Reason still being investigated.
-
-## Repository structure
+- Furniture's 2.49% margin is driven by Tables (-17.7k) and Bookcases (-3.5k).
+- Discounts are the main pattern: margin is 29.5% with no discount but
+  negative above 20% (-15% for 21-40%, -77% above 40%).
+- The 1,393 line items discounted above 20% (14% of rows) lost 135k in total.
+- 55% of Tables line items were discounted above 20%, and all of the
+  Tables loss comes from them.
 - `sql/` contains all the SQL scripts, numbered in the order they were run.
