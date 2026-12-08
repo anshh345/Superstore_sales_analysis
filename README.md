@@ -45,4 +45,9 @@ MySQL Workbench, Tableau
   of all losses from discounts above 20% (about 70.6k).
 - Suggested action: cap standard discounts at 20% and require approval
   for anything above it.
+  - Only four sub-categories use discounts of 70% or more: Binders, Machines,
+  Appliances and Bookcases. These 718 line items (7% of rows) lost 70.6k.
+- Binders is profitable overall (+30.2k), but its 613 deep-discount line
+  items lose 38.5k. A high average discount hid this split.
+- Machines: 23 line items at 70%+ off lost 19.6k, more than their sales.
 - `sql/` contains all the SQL scripts, numbered in the order they were run.
