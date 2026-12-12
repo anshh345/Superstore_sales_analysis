@@ -1,53 +1,66 @@
 # Superstore Sales Analysis (MySQL + Tableau)
 
 ## Objective
-Analyze retail sales data to find which categories, regions and
-customer segments drive profit, and where the business loses money.
+Find out which products, regions and customer segments drive profit in a
+retail business, and where it loses money.
 
 ## Dataset
 Sample Superstore dataset (Kaggle): 9,994 order line items, 5,009 orders,
-793 customers, 2014-2017. Total sales 2,297,200.86, total profit 286,397.02.
+793 customers, 2014-2017. Total sales $2,297,200.86, total profit $286,397.02
+(12.5% margin).
 
 ## Tools
-MySQL Workbench, Tableau
+MySQL (Workbench), Tableau
 
-## Project status
-- [x] Data imported into MySQL
-- [x] SQL basics and exploration
-- [x] Data cleaning
-- [x] Splitting data into related tables
-- [x] Business analysis queries
-- [ ] Tableau dashboard
-- [ ] Key insights
+## Dashboard
+![Profit dashboard](tableau/dashboard_profit_problem.png)
 
-## Data preparation
-- **Import validation:** the first import lost 300 rows (9,694 vs 9,994).
-  Found by comparing the row count with the source CSV, and fixed by
-  reloading with LOAD DATA.
-- **Cleaning:** dates converted from text to DATE, postal codes padded to
-  5 digits, primary key added. Checked: no failed dates, no orders shipped
-  before they were placed, no nulls.
-- **Data quality finding:** 32 product IDs each map to two different
-  products. Used a surrogate key (`product_key`) instead of merging them.
-- **Modeling:** split into customers, products, orders and order_items.
-  Verified row counts and totals against the source.
+The packaged workbook is in `tableau/superstore_dashboard.twbx`.
 
-## Key findings so far
-- Furniture's 2.49% margin is driven by Tables (-17.7k) and Bookcases (-3.5k).
-- Discounts are the main pattern: margin is 29.5% with no discount but
-  negative above 20% (-15% for 21-40%, -77% above 40%).
-- The 1,393 line items discounted above 20% (14% of rows) lost 135k in total.
-- 55% of Tables line items were discounted above 20%, and all of the
-  Tables loss comes from them.
-- Profit turns negative once the discount goes above 20%. Every discount
-  level up to 20% is profitable; all levels from 30% to 80% lose money.
-- Discounts of 70% and 80% affect 7% of line items but account for 52%
-  of all losses from discounts above 20% (about 70.6k).
-- Suggested action: cap standard discounts at 20% and require approval
-  for anything above it.
-  - Only four sub-categories use discounts of 70% or more: Binders, Machines,
-  Appliances and Bookcases. These 718 line items (7% of rows) lost 70.6k.
-- Binders is profitable overall (+30.2k), but its 613 deep-discount line
-  items lose 38.5k. A high average discount hid this split.
-- Machines: 23 line items at 70%+ off lost 19.6k, more than their sales.
-- `sql/` contains all the SQL scripts, numbered in the order they were run.
+## Key findings
+1. **Furniture is the weak category.** Its margin is 2.49%, against 17.40%
+   for Technology and 17.04% for Office Supplies.
+2. **Two sub-categories cause it.** Tables lose $17.7k and Bookcases lose
+   $3.5k. Without them, Furniture's margin would be about 9.4%.
+3. **Discounts above 20% lose money.** Margin is 29.5% with no discount,
+   11.9% up to 20%, -15.3% for 21-40% and -77.4% above 40%.
+4. **A small share of sales causes a large loss.** The 1,393 line items
+   discounted above 20% (14% of rows) lost $135k in total.
+5. **Tables lose money because of discounts.** 55% of Tables line items
+   were discounted above 20%. Tables earn $13.3k with no discount, and
+   all of their loss comes from the heavily discounted items.
+6. **Deep discounts (70% and above) happen in only four sub-categories:**
+   Binders, Machines, Appliances and Bookcases. These 718 line items
+   lost $70.6k. Binders is profitable overall (+$30.2k), but its 613
+   deep-discount items lose $38.5k.
+7. **Regions:** West has the best margin (14.94%) and Central the lowest
+   (7.92%).
+
+## Recommendations
+- Cap standard discounts at 20% and require approval above it.
+- Review the 70%+ discounts on Binders, Machines and Appliances first.
+- Reprice or stop discounting Tables and Bookcases.
+
+The data has no cost column, so these show that heavy discounts and losses
+go together, not that discounts alone cause them.
+
+## Process
+1. **Import and validate:** the first import lost 300 rows (9,694 vs 9,994).
+   Found by comparing with the source file, and fixed with LOAD DATA.
+2. **Clean:** dates converted from text to DATE, postal codes padded to
+   5 digits, primary key added. No nulls, no failed dates, no orders
+   shipped before they were placed.
+3. **Data quality finding:** 32 product IDs each map to two different
+   products, so I used a surrogate key (`product_key`) instead of merging.
+4. **Model:** split into customers, products, orders and order_items,
+   and checked that row counts and totals match the source.
+5. **Analyze:** SQL (JOINs, GROUP BY, HAVING, CASE, CTEs, window functions).
+6. **Visualize:** Tableau dashboard. Totals were reconciled against the
+   SQL results.
+7. **Export fix:** product names containing commas and quotes broke the CSV,
+   so they were cleaned in the SQL view before exporting.
+
+## Repository structure
+- `sql/`: numbered SQL scripts, in the order they were run
+- `data/`: CSV used in Tableau
+- `tableau/`: dashboard screenshot and packaged workbook
