@@ -62,5 +62,5 @@ go together, not that discounts alone cause them.
 
 ## Repository structure
 - `sql/`: numbered SQL scripts, in the order they were run
-- `data/`: CSV used in Tableau
+- `Data/`: CSV used in Tableau
 - `tableau/`: dashboard screenshot and packaged workbook
