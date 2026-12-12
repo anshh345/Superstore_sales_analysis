@@ -35,6 +35,15 @@ The packaged workbook is in `tableau/superstore_dashboard.twbx`.
    deep-discount items lose $38.5k.
 7. **Regions:** West has the best margin (14.94%) and Central the lowest
    (7.92%).
+   8. **Growth:** sales rose from $484k (2014) to $733k (2017), up 51%, and
+   profit from $49.5k to $93.4k, up 89%. Year-over-year sales growth was
+   -2.8% in 2015, +29.5% in 2016 and +20.4% in 2017.
+9. **Seasonality:** September, November and December are the three biggest
+   months every year. Only 2 of 48 months lost money (July 2014, January 2015).
+10. **Concentration:** one product, the Canon imageCLASS 2200 Advanced
+    Copier, earned $25.2k, about 8.8% of total profit.
+11. **Customers:** the top 10 customers (1.3% of 793) generate about 17.5%
+    of profit.
 
 ## Recommendations
 - Cap standard discounts at 20% and require approval above it.
